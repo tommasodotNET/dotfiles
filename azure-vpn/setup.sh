@@ -2,7 +2,7 @@
 # Optional OpenP2S setup only. Never called by recursive dotfiles bootstrap.
 set -euo pipefail
 repo=tommasodotNET/fedora-azure-vpn-private
-commit=73b48cd4e607c6b08d50bc4193dc6cd8a371f6c9
+commit=e4295ae904a16253872f2a583d46537758ce9e44
 dest="$HOME/.local/share/azure-vpn-maintenance/recipe"
 if [[ ! -e $dest && ! -L $dest ]]; then
   mkdir -p -- "$(dirname -- "$dest")"
