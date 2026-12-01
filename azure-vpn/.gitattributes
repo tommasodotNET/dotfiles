@@ -1,3 +1,0 @@
-# Unified-diff empty context lines deliberately contain one space.
-# Preserve the exact verified patch bytes rather than stripping that context.
-openp2s-routes.patch -whitespace

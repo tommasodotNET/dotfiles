@@ -1,29 +1,32 @@
-# Azure VPN on Fedora
+# Azure VPN on Fedora — private recipe
 
-## Preferred: native NetworkManager + Himmelblau
+The complete maintained recipe now lives in the private repository:
 
-Use the real **GNOME Settings → Network → VPN** switch, with Entra authentication
-through the existing Himmelblau broker and sso-mib. The Fedora 44 implementation
-was validated and the owner confirmed the work application works.
+**https://github.com/tommasodotNET/fedora-azure-vpn-private**
 
-- [Native setup, use, limitations and rollback](native/README.md)
-- [Pinned package sources and authenticated local-build prerequisites](native/BUILD.md)
+Pinned recipe commit: `3e80c4168b9bf0ecd99530e96bb292ac46adaf47`.
+The link grants no access. Authenticate as an authorised GitHub user to clone.
+Corporate upstream source access is a separate prerequisite; the recipe retrieves
+those patches from pinned upstream commits rather than redistributing originals.
 
-This is an **opt-in manual integration**, not part of recursive dotfiles setup.
-It requires reviewed patched OpenVPN/NetworkManager packages; ordinary Fedora
-packages do not provide this Entra flow. Private upstream patches are not
-redistributed. The documented fixed-network startup/roaming limitations apply.
-No automatic package swap, authentication, connection or boot-time VPN activation.
+## Get the recipe (does not install or activate VPN)
 
-## Retained fallback: OpenP2S
+```sh
+gh repo clone tommasodotNET/fedora-azure-vpn-private \
+  "$HOME/.local/share/azure-vpn-maintenance/recipe"
+cd "$HOME/.local/share/azure-vpn-maintenance/recipe"
+git checkout --detach 3e80c4168b9bf0ecd99530e96bb292ac46adaf47
+```
 
-[The existing pinned OpenP2S setup and launcher](OPENP2S.md) remain available and
-unchanged. `bash ~/.dotfiles/azure-vpn/setup.sh --profile /private/path/profile.xml`
-continues to mean **OpenP2S setup**, not native integration. Keep it as fallback;
-**never run both clients simultaneously**. Disconnect and verify complete route /
-DNS cleanup before switching.
+Read its README and `native/FEDORA45.md` before deliberate build/install steps.
+Native NetworkManager + Himmelblau is the primary integration; OpenP2S is an
+optional fallback. Do not reconfigure already-working Corellia, run both clients
+at once, downgrade security packages, or automatically install on dotfiles setup.
 
-Both paths need organisational approval and a separately supplied private Azure
-XML. Never commit XML, generated profiles/dispatcher configuration, corporate
-routes/DNS/endpoints, credentials, tokens, logs or binaries. Tests use synthetic
-data only. Read the selected runbook before executing any setup command.
+For compatibility, `bash ~/.dotfiles/azure-vpn/setup.sh --help` retrieves the
+pinned private recipe if absent and shows optional **OpenP2S** setup help. It does
+not install the native VPN. Missing GitHub access or a changed existing checkout
+stops the wrapper. No authentication tokens are stored in these dotfiles.
+
+The private recipe excludes company XML, account credentials, caches and logs.
+Supply the original XML privately and authenticate anew on a new OS installation.
