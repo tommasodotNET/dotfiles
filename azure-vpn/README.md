@@ -4,7 +4,7 @@ The complete maintained recipe now lives in the private repository:
 
 **https://github.com/tommasodotNET/fedora-azure-vpn-private**
 
-Pinned recipe commit: `3e80c4168b9bf0ecd99530e96bb292ac46adaf47`.
+Pinned recipe commit: `73b48cd4e607c6b08d50bc4193dc6cd8a371f6c9`.
 The link grants no access. Authenticate as an authorised GitHub user to clone.
 Corporate upstream source access is a separate prerequisite; the recipe retrieves
 those patches from pinned upstream commits rather than redistributing originals.
@@ -15,7 +15,7 @@ those patches from pinned upstream commits rather than redistributing originals.
 gh repo clone tommasodotNET/fedora-azure-vpn-private \
   "$HOME/.local/share/azure-vpn-maintenance/recipe"
 cd "$HOME/.local/share/azure-vpn-maintenance/recipe"
-git checkout --detach 3e80c4168b9bf0ecd99530e96bb292ac46adaf47
+git checkout --detach 73b48cd4e607c6b08d50bc4193dc6cd8a371f6c9
 ```
 
 Read its README and `native/FEDORA45.md` before deliberate build/install steps.
